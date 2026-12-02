@@ -28,6 +28,8 @@
           t === 'dark' || ((!t || t === 'auto') && matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       } catch (e) {}
+      // Appli ajoutée à l'écran d'accueil sur iPhone (voir la fin de app.css)
+      if (navigator.standalone) document.documentElement.classList.add('ios-standalone');
     </script>
     <style>
       /* Écran de démarrage, avant le chargement de l'appli */

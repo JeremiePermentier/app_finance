@@ -175,8 +175,9 @@ svg {
   -webkit-overflow-scrolling: touch;
   outline: none;
   view-transition-name: view;
-  padding: calc(var(--safe-top) + 4px) calc(16px + var(--safe-right))
-    calc(var(--tabbar-h) + var(--safe-bottom) + 24px) calc(16px + var(--safe-left));
+  /* Pas de zone sûre en haut ici : l'en-tête collant (.page-header) la prend en charge */
+  padding: 0 calc(16px + var(--safe-right)) calc(var(--tabbar-h) + var(--safe-bottom) + 24px)
+    calc(16px + var(--safe-left));
 }
 
 .view-inner {
@@ -301,7 +302,7 @@ svg {
 /* ——— En-tête ——— */
 .page-header {
   position: sticky;
-  top: calc(-1 * var(--safe-top) - 4px);
+  top: 0;
   z-index: 5;
   display: flex;
   align-items: center;
@@ -1918,4 +1919,26 @@ kbd {
 
 .settings-demo {
   margin-bottom: 16px;
+}
+
+/*
+ * iPhone, appli ajoutée à l'écran d'accueil : iOS annonce une fenêtre plus courte que l'écran
+ * (100 % et position: fixed s'arrêtent environ 40 px au-dessus du bord), alors que 100vh couvre bien
+ * tout l'écran. On s'aligne donc sur 100vh ; ailleurs, 100 % = 100vh et rien ne change.
+ * La classe est posée par index.html (navigator.standalone) : iOS ne reconnaît pas
+ * « display-mode: standalone » pour une appli ajoutée à l'écran d'accueil.
+ */
+@media (max-width: 1023px) {
+  html.ios-standalone {
+    height: 100vh;
+  }
+  .ios-standalone .tabbar,
+  .ios-standalone .sheet,
+  .ios-standalone .sheet-backdrop,
+  .ios-standalone .lock {
+    bottom: calc(100% - 100vh);
+  }
+  .ios-standalone .toasts {
+    bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 12px + 100% - 100vh);
+  }
 }
