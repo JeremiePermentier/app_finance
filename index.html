@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Finances</title>
+    <meta
+      name="description"
+      content="Finances personnelles, 100 % sur ton appareil : comptes, automatisations, dettes et objectifs d'épargne."
+    />
+    <meta name="theme-color" content="#f6f4fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121018" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Finances" />
+    <meta name="application-name" content="Finances" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/icon-192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
+    <script>
+      // Thème appliqué avant le premier affichage
+      try {
+        var t = localStorage.getItem('theme');
+        var dark =
+          t === 'dark' || ((!t || t === 'auto') && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (e) {}
+    </script>
+    <style>
+      /* Écran de démarrage, avant le chargement de l'appli */
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #f6f4fb;
+      }
+      [data-theme='dark'],
+      [data-theme='dark'] body {
+        background: #121018;
+      }
+      #splash {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+      }
+      #splash img {
+        width: 64px;
+        height: 64px;
+        animation: pulse 1.2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        50% {
+          opacity: 0.5;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #splash img {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="splash" aria-hidden="true"><img src="/favicon.svg" alt="" width="64" height="64" /></div>
+    <div id="app"></div>
+    <noscript>Cette application a besoin de JavaScript.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
