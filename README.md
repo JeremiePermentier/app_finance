@@ -9,7 +9,7 @@ Elle s'installe comme une appli native (plein écran, icône, hors ligne) sur t�
 
 ## Utiliser l'appli sans rien installer
 
-L'appli est publiée sur GitHub Pages : **https://&lt;pseudo&gt;.github.io/&lt;dépôt&gt;/**. Il suffit d'ouvrir ce lien sur le téléphone ou le PC, puis de l'installer (voir [Installer l'application](#installer-lapplication)). Pas besoin de Node, de Mac ni de certificat : GitHub Pages sert déjà en HTTPS.
+L'appli est publiée sur GitHub Pages : **https://jeremiepermentier.github.io/app_finance/**. Il suffit d'ouvrir ce lien sur le téléphone ou le PC, puis de l'installer (voir [Installer l'application](#installer-lapplication)). Pas besoin de Node, de Mac ni de certificat : GitHub Pages sert déjà en HTTPS.
 
 Le site ne contient que l'appli : **aucune donnée n'est envoyée à GitHub**, chaque appareil garde les siennes. Une nouvelle version est publiée automatiquement à chaque push sur `main` (`.github/workflows/deploy.yml` : types, lint, tests, build, puis déploiement).
 
