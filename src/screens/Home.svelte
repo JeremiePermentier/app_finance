@@ -16,6 +16,7 @@
   import { app, repo } from '../lib/store.svelte';
   import { toasts } from '../lib/toast.svelte';
   import { loadDemo } from '../data/demo';
+  import { DEMO } from '../lib/demo';
   import Amount from '../ui/Amount.svelte';
   import Empty from '../ui/Empty.svelte';
   import ForecastChart from '../ui/ForecastChart.svelte';
@@ -38,7 +39,8 @@
   const maxSpent = $derived(view?.spending[0]?.cents ?? 0);
   const plannedTotal = $derived(view?.spending.reduce((sum, row) => sum + row.planned, 0) ?? 0);
   const needsBackup = $derived(
-    app.data.operations.length > 0 &&
+    !DEMO &&
+      app.data.operations.length > 0 &&
       (app.lastBackupAt === null || daysBetween(app.lastBackupAt.slice(0, 10), app.today) >= 30),
   );
 
@@ -70,6 +72,12 @@
   </section>
 {:else}
   <div class="stack">
+    {#if DEMO}
+      <p class="notice" data-testid="demo-notice">
+        <Icon name="eye" size={20} />
+        <span>Version de démonstration : données d'exemple, en lecture seule.</span>
+      </p>
+    {/if}
     {#if needsBackup}
       <a class="notice" href={href('/reglages')}>
         <Icon name="download" size={20} />

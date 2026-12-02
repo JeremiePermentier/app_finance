@@ -4,6 +4,7 @@
   import ImportPreview from '../forms/ImportPreview.svelte';
   import InstallHelp from '../forms/InstallHelp.svelte';
   import PinForm from '../forms/PinForm.svelte';
+  import { DEMO } from '../lib/demo';
   import { formatTimestamp } from '../lib/format';
   import { haptic } from '../lib/haptics';
   import { pwa } from '../lib/pwa.svelte';
@@ -91,7 +92,7 @@
 
   async function install(): Promise<void> {
     if (pwa.installEvent) await pwa.install();
-    else sheets.open('Installer sur iPhone', InstallHelp);
+    else sheets.open('Installer sur iPhone', InstallHelp, {}, { readOnly: true });
   }
 
   async function persist(): Promise<void> {
@@ -105,6 +106,15 @@
 </script>
 
 <PageHeader title="Réglages" />
+
+{#if DEMO}
+  <p class="notice settings-demo">
+    <Icon name="eye" size={20} />
+    <span>
+      Version de démonstration : l'ajout, la modification et la restauration de données sont désactivés.
+    </span>
+  </p>
+{/if}
 
 <div class="stack settings">
   {#if pwa.canInstall}
@@ -155,9 +165,11 @@
       <button type="button" class="btn btn-primary" onclick={exportData}>
         <Icon name="download" size={18} /> Exporter
       </button>
-      <button type="button" class="btn btn-secondary" onclick={() => fileInput?.click()}>
-        <Icon name="upload" size={18} /> Restaurer
-      </button>
+      {#if !DEMO}
+        <button type="button" class="btn btn-secondary" onclick={() => fileInput?.click()}>
+          <Icon name="upload" size={18} /> Restaurer
+        </button>
+      {/if}
       <input
         bind:this={fileInput}
         type="file"
@@ -171,24 +183,26 @@
     </div>
   </section>
 
-  <section class="card" aria-labelledby="security-title">
-    <h2 id="security-title" class="kicker">Sécurité</h2>
-    {#if app.pin}
-      <p class="help">Un code PIN est demandé au lancement.</p>
-      <button
-        type="button"
-        class="btn btn-secondary"
-        onclick={async () => (await app.setPin(null), toasts.show('Code PIN désactivé.'))}
-      >
-        Désactiver le code PIN
-      </button>
-    {:else}
-      <p class="help">Protège l'appli par un code à 4–6 chiffres, demandé au lancement.</p>
-      <button type="button" class="btn btn-secondary" onclick={() => sheets.open('Code PIN', PinForm)}>
-        <Icon name="lock" size={18} /> Activer un code PIN
-      </button>
-    {/if}
-  </section>
+  {#if !DEMO}
+    <section class="card" aria-labelledby="security-title">
+      <h2 id="security-title" class="kicker">Sécurité</h2>
+      {#if app.pin}
+        <p class="help">Un code PIN est demandé au lancement.</p>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          onclick={async () => (await app.setPin(null), toasts.show('Code PIN désactivé.'))}
+        >
+          Désactiver le code PIN
+        </button>
+      {:else}
+        <p class="help">Protège l'appli par un code à 4–6 chiffres, demandé au lancement.</p>
+        <button type="button" class="btn btn-secondary" onclick={() => sheets.open('Code PIN', PinForm)}>
+          <Icon name="lock" size={18} /> Activer un code PIN
+        </button>
+      {/if}
+    </section>
+  {/if}
 
   <section class="card" aria-labelledby="storage-title">
     <h2 id="storage-title" class="kicker">Stockage</h2>
@@ -211,15 +225,17 @@
     {/if}
   </section>
 
-  <section class="card" aria-labelledby="data-title">
-    <h2 id="data-title" class="kicker">Données</h2>
-    <div class="button-row">
-      <button type="button" class="btn btn-ghost" onclick={demo}>Charger les données de démo</button>
-      <button type="button" class="btn btn-danger-ghost" onclick={reset}>
-        <Icon name="trash" size={18} /> Tout effacer
-      </button>
-    </div>
-  </section>
+  {#if !DEMO}
+    <section class="card" aria-labelledby="data-title">
+      <h2 id="data-title" class="kicker">Données</h2>
+      <div class="button-row">
+        <button type="button" class="btn btn-ghost" onclick={demo}>Charger les données de démo</button>
+        <button type="button" class="btn btn-danger-ghost" onclick={reset}>
+          <Icon name="trash" size={18} /> Tout effacer
+        </button>
+      </div>
+    </section>
+  {/if}
 
   <section class="card" aria-labelledby="about-title">
     <h2 id="about-title" class="kicker">À propos</h2>

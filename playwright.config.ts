@@ -12,14 +12,25 @@ export default defineConfig({
     timezoneId: 'Europe/Paris',
     trace: 'retain-on-failure',
   },
-  webServer: {
-    command: 'npx vite build && npx vite preview --port 4174 --strictPort --bypass-lock',
-    url: 'http://localhost:4174',
-    reuseExistingServer: false,
-    timeout: 120_000,
-    // Le certificat local éventuel n'est pas utilisé pour les tests
-    env: { E2E: '1' },
-  },
+  webServer: [
+    {
+      command: 'npx vite build && npx vite preview --port 4174 --strictPort --bypass-lock',
+      url: 'http://localhost:4174',
+      reuseExistingServer: false,
+      timeout: 120_000,
+      // Le certificat local éventuel n'est pas utilisé pour les tests
+      env: { E2E: '1' },
+    },
+    {
+      // La version de démonstration publiée sur GitHub Pages, construite à part
+      command:
+        'npx vite build --outDir dist-demo && npx vite preview --outDir dist-demo --port 4175 --strictPort --bypass-lock',
+      url: 'http://localhost:4175',
+      reuseExistingServer: false,
+      timeout: 120_000,
+      env: { E2E: '1', VITE_DEMO: '1' },
+    },
+  ],
   projects: [
     {
       name: 'mobile',

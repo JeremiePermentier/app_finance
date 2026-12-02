@@ -1,6 +1,8 @@
 import { db } from '../data/db';
 import { Repository } from '../data/repository';
 import { dashboard, todayIso, type FinanceData } from '../domain';
+import { loadDemo } from '../data/demo';
+import { DEMO, refuseInDemo } from './demo';
 import type { PinHash } from './pin';
 
 export const repo = new Repository(db);
@@ -32,6 +34,8 @@ class AppState {
     this.theme = theme;
     this.lastBackupAt = lastBackupAt;
     this.pin = pin;
+    // Démo : des données d'exemple sur un appareil vide (des données déjà présentes ne sont jamais effacées)
+    if (DEMO && (await repo.loadAll()).accounts.length === 0) await loadDemo(repo, todayIso());
     await this.sync();
   }
 
@@ -51,6 +55,7 @@ class AppState {
 
   /** Une écriture, puis rechargement (et création des échéances devenues dues). */
   async mutate<T>(write: () => Promise<T>): Promise<T> {
+    if (DEMO) refuseInDemo();
     const result = await write();
     await repo.applyRecurring(this.today);
     await this.refresh();
@@ -81,6 +86,7 @@ class AppState {
   }
 
   async setPin(pin: PinHash | null): Promise<void> {
+    if (DEMO) refuseInDemo();
     this.pin = pin;
     await repo.setSetting('pin', pin);
   }

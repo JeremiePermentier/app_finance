@@ -1,4 +1,5 @@
 import type { Component } from 'svelte';
+import { DEMO, explainReadOnly } from './demo';
 
 export interface SheetEntry {
   id: number;
@@ -29,7 +30,14 @@ class Sheets {
     });
   }
 
-  open<P extends Record<string, unknown>>(title: string, component: Component<P>, props: P = {} as P): void {
+  /** `readOnly` : la feuille ne modifie rien (seules celles-là s'ouvrent dans la version de démo). */
+  open<P extends Record<string, unknown>>(
+    title: string,
+    component: Component<P>,
+    props: P = {} as P,
+    options: { readOnly?: boolean } = {},
+  ): void {
+    if (DEMO && !options.readOnly) return explainReadOnly();
     this.stack = [...this.stack, { id: nextId++, title, component, props }];
     history.pushState({ ...history.state, sheet: this.stack.length }, '');
   }

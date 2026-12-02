@@ -7,15 +7,14 @@ Elle s'installe comme une appli native (plein écran, icône, hors ligne) sur t�
 - **Pas de synchronisation** : le téléphone et le PC ont chacun leurs données. Pour passer de l'un à l'autre, exporter puis restaurer une sauvegarde (Réglages → Sauvegarde).
 - **Aucun appel réseau** vers un service externe : polices, icônes et librairies sont dans le build.
 
-## Utiliser l'appli sans rien installer
+## Démo en ligne
 
-L'appli est publiée sur GitHub Pages : **https://jeremiepermentier.github.io/app_finance/**. Il suffit d'ouvrir ce lien sur le téléphone ou le PC, puis de l'installer (voir [Installer l'application](#installer-lapplication)). Pas besoin de Node, de Mac ni de certificat : GitHub Pages sert déjà en HTTPS.
+Une **version de démonstration** est publiée sur GitHub Pages : **https://jeremiepermentier.github.io/app_finance/**.
+Elle affiche des données d'exemple que l'on peut parcourir (soldes, prévisions, automatisations, dettes, objectifs), mais **en lecture seule** : impossible d'ajouter, de modifier, de supprimer ou de restaurer des données.
 
-Le site ne contient que l'appli : **aucune donnée n'est envoyée à GitHub**, chaque appareil garde les siennes. Une nouvelle version est publiée automatiquement à chaque push sur `main` (`.github/workflows/deploy.yml` : types, lint, tests, build, puis déploiement).
-
-Pour activer la publication sur un nouveau dépôt : **Settings → Pages → Build and deployment → Source : GitHub Actions**.
-
-La suite de ce README sert à **développer** l'appli ou à la servir depuis son propre ordinateur.
+- La démo est un build avec `VITE_DEMO=1` (voir `src/lib/demo.ts`). Les données d'exemple ne sont chargées que si l'appareil n'en a aucune : des données déjà présentes ne sont jamais effacées, elles deviennent simplement non modifiables.
+- Elle est publiée automatiquement à chaque push sur `main` (`.github/workflows/deploy.yml` : types, lint, tests, build, puis déploiement). Pour l'activer sur un nouveau dépôt : **Settings → Pages → Build and deployment → Source : GitHub Actions**.
+- Pour utiliser l'appli avec ses propres données, la servir depuis son ordinateur (`npm run serve`, ci-dessous) et l'installer depuis cette adresse : une fois installée, elle fonctionne hors ligne, sans l'ordinateur.
 
 ## Prérequis
 

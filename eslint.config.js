@@ -5,7 +5,7 @@ import globals from 'globals';
 import svelteConfig from './svelte.config.js';
 
 export default ts.config(
-  { ignores: ['dist', 'dev-dist', 'certs', 'playwright-report', 'test-results'] },
+  { ignores: ['dist', 'dist-demo', 'dev-dist', 'certs', 'playwright-report', 'test-results'] },
   js.configs.recommended,
   ...ts.configs.recommended,
   ...svelte.configs.recommended,
