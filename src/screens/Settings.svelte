@@ -11,6 +11,7 @@
   import { sheets } from '../lib/sheet.svelte';
   import { app, repo, type Theme } from '../lib/store.svelte';
   import { toasts } from '../lib/toast.svelte';
+  import DisplayInfo from '../ui/DisplayInfo.svelte';
   import Icon from '../ui/Icon.svelte';
   import PageHeader from '../ui/PageHeader.svelte';
 
@@ -249,5 +250,6 @@
       ligne. Le PC ne sert qu'à recevoir une nouvelle version.
     </p>
     <p class="help">Raccourcis clavier sur PC : <kbd>n</kbd> nouvelle opération, <kbd>/</kbd> rechercher.</p>
+    <DisplayInfo />
   </section>
 </div>

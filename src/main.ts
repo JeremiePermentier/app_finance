@@ -4,7 +4,6 @@ import './styles/app.css';
 import { pwa } from './lib/pwa.svelte';
 import { app } from './lib/store.svelte';
 import { ReadOnlyError } from './lib/demo';
-import { fillScreenOnIphone } from './lib/screenGap';
 import { setupTheme } from './lib/theme.svelte';
 import { repo } from './lib/store.svelte';
 import { toasts } from './lib/toast.svelte';
@@ -17,7 +16,6 @@ addEventListener('unhandledrejection', (event) => {
 async function start(): Promise<void> {
   pwa.init();
   await app.init();
-  fillScreenOnIphone();
   setupTheme();
 
   // Premier lancement : on demande au navigateur de ne pas effacer les données
